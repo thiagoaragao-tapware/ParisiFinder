@@ -3,162 +3,86 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#070604" />
-
-  <link rel="manifest" href="manifest.webmanifest" />
-  <meta name="application-name" content="ParisiFinder" />
+  <meta name="theme-color" content="#070706" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="ParisiFinder" />
-  <link rel="apple-touch-icon" href="icons/icon-192.png" />
-  <title>PARISI | Product Search</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <title>ParisiFinder</title>
+  <link rel="manifest" href="manifest.webmanifest" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <main class="app-shell">
-    <section id="home" class="screen home-screen active" aria-label="Product search">
-      <div class="hero-bg" aria-hidden="true"></div>
-      <div class="home-content">
-        <div class="brand-block">
-          <h1>PARISI</h1>
-          <p>BATHWARE</p>
-          <span></span>
-        </div>
-
-        <form id="searchForm" class="search-card" autocomplete="off">
-          <label class="sr-only" for="searchInput">Enter product code</label>
-          <svg class="search-icon" viewBox="0 0 24 24" fill="none"><path d="m21 21-4.35-4.35M11 19a8 8 0 1 1 0-16 8 8 0 0 1 0 16Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-          <input id="searchInput" inputmode="search" placeholder="Enter product code" />
-          <button aria-label="Search" type="submit"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        </form>
-
-        <div id="suggestions" class="suggestions home-suggestions" hidden></div>
-
-        <button id="openBackToStock" class="secondary-action" type="button">
-          <svg viewBox="0 0 24 24" fill="none"><path d="M12 3 3.8 7.2 12 11.4l8.2-4.2L12 3Z" stroke="currentColor" stroke-width="1.5"/><path d="M3.8 7.2v9.2L12 21l8.2-4.6V7.2M12 11.4V21" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
-          Back to Stock
-        </button>
+    <section id="home" class="screen active">
+      <div class="topbar">
+        <button class="icon-btn" aria-label="Menu">☰</button>
+        <button class="icon-btn" aria-label="Box">▱</button>
       </div>
-      <p id="loadStatus" class="load-status">Loading spreadsheet...</p>
-      <p class="subtle-note">If you find any errors, please let <strong>Thiago</strong> know.</p>
-    </section>
 
-    <section id="result" class="screen result-screen" aria-label="Product details">
-      <header class="top-bar">
-        <button id="backButton" class="ghost-button" type="button" aria-label="Back"><svg viewBox="0 0 24 24" fill="none"><path d="M15 18 9 12l6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Back</button>
+      <header class="brand">
+        <div class="logo">PARISI</div>
+        <div class="sublogo">BATHWARE</div>
+        <div class="gold-line"></div>
       </header>
 
-      <article class="product-panel">
-        <h3>Product Information</h3>
-        <div class="title-row">
-          <h2 id="resultCode">—</h2>
-          <span id="stockBadge" class="badge">In stock</span>
+      <form id="searchForm" class="search-wrap" autocomplete="off">
+        <span class="search-icon">⌕</span>
+        <input id="searchInput" type="search" placeholder="SEARCH PRODUCT CODE" spellcheck="false" />
+        <button class="arrow-btn" type="submit" aria-label="Search">→</button>
+      </form>
+
+      <button id="backToStockBtn" class="ghost-btn" type="button"><span>▱</span><span>BACK TO STOCK</span></button>
+
+      <section id="resultsSection" class="list-card hidden">
+        <div class="section-head">
+          <span>SEARCH RESULTS</span>
+          <span id="resultsCount">0 results</span>
         </div>
-        <div class="warehouse-map" aria-label="Interactive warehouse location map">
-          <div class="map-topline">
-            <span>Warehouse Map</span>
-            <strong id="mapLocationLabel">—</strong>
-          </div>
-          <svg viewBox="0 0 760 500" role="img" aria-labelledby="warehouseMapTitle">
-            <title id="warehouseMapTitle">Warehouse aisle map</title>
-            <defs>
-              <filter id="goldGlow" x="-40%" y="-40%" width="180%" height="180%">
-                <feGaussianBlur stdDeviation="5" result="blur"/>
-                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-              </filter>
-            </defs>
-            <rect class="map-floor" x="28" y="58" width="704" height="360" rx="16" />
-            <g class="dock-row">
-              <rect x="70" y="430" width="70" height="42" rx="4"/><rect x="190" y="430" width="70" height="42" rx="4"/><rect x="310" y="430" width="70" height="42" rx="4"/><rect x="430" y="430" width="70" height="42" rx="4"/><rect x="550" y="430" width="70" height="42" rx="4"/>
-            </g>
-            <g class="aisle-group" data-aisle="B" transform="translate(92 92)">
-              <rect class="aisle-zone" x="-16" y="-24" width="82" height="292" rx="8"/>
-              <text class="aisle-label" x="25" y="-38">B</text>
-              <g class="rack-lines"><rect x="0" y="0" width="22" height="236"/><rect x="34" y="0" width="22" height="236"/></g>
-              <g class="boxes"><rect x="4" y="10" width="14" height="28"/><rect x="38" y="42" width="14" height="34"/><rect x="4" y="98" width="14" height="32"/><rect x="38" y="154" width="14" height="42"/></g>
-            </g>
-            <g class="aisle-group" data-aisle="C" transform="translate(184 92)">
-              <rect class="aisle-zone" x="-16" y="-24" width="82" height="292" rx="8"/><text class="aisle-label" x="25" y="-38">C</text><g class="rack-lines"><rect x="0" y="0" width="22" height="236"/><rect x="34" y="0" width="22" height="236"/></g><g class="boxes"><rect x="4" y="18" width="14" height="42"/><rect x="38" y="78" width="14" height="30"/><rect x="4" y="142" width="14" height="50"/><rect x="38" y="202" width="14" height="26"/></g>
-            </g>
-            <g class="aisle-group" data-aisle="D" transform="translate(308 92)">
-              <rect class="aisle-zone" x="-16" y="-24" width="82" height="292" rx="8"/><text class="aisle-label" x="25" y="-38">D</text><g class="rack-lines"><rect x="0" y="0" width="22" height="236"/><rect x="34" y="0" width="22" height="236"/></g><g class="boxes"><rect x="4" y="8" width="14" height="48"/><rect x="38" y="70" width="14" height="38"/><rect x="4" y="136" width="14" height="46"/><rect x="38" y="194" width="14" height="32"/></g>
-            </g>
-            <g class="aisle-group" data-aisle="E" transform="translate(400 92)">
-              <rect class="aisle-zone" x="-16" y="-24" width="82" height="292" rx="8"/><text class="aisle-label" x="25" y="-38">E</text><g class="rack-lines"><rect x="0" y="0" width="22" height="236"/><rect x="34" y="0" width="22" height="236"/></g><g class="boxes"><rect x="4" y="28" width="14" height="44"/><rect x="38" y="90" width="14" height="48"/><rect x="4" y="160" width="14" height="34"/><rect x="38" y="206" width="14" height="22"/></g>
-            </g>
-            <g class="aisle-group" data-aisle="F" transform="translate(524 92)">
-              <rect class="aisle-zone" x="-16" y="-24" width="82" height="292" rx="8"/><text class="aisle-label" x="25" y="-38">F</text><g class="rack-lines"><rect x="0" y="0" width="22" height="236"/><rect x="34" y="0" width="22" height="236"/></g><g class="boxes"><rect x="4" y="14" width="14" height="38"/><rect x="38" y="58" width="14" height="50"/><rect x="4" y="128" width="14" height="42"/><rect x="38" y="186" width="14" height="42"/></g>
-            </g>
-            <g class="aisle-group" data-aisle="G" transform="translate(616 92)">
-              <rect class="aisle-zone" x="-16" y="-24" width="82" height="292" rx="8"/><text class="aisle-label" x="25" y="-38">G</text><g class="rack-lines"><rect x="0" y="0" width="22" height="236"/><rect x="34" y="0" width="22" height="236"/></g><g class="boxes"><rect x="4" y="24" width="14" height="32"/><rect x="38" y="76" width="14" height="40"/><rect x="4" y="148" width="14" height="46"/><rect x="38" y="204" width="14" height="24"/></g>
-            </g>
-            <g class="aisle-group" data-aisle="H" transform="translate(690 92)">
-              <rect class="aisle-zone" x="-16" y="-24" width="58" height="292" rx="8"/><text class="aisle-label" x="13" y="-38">H</text><g class="rack-lines"><rect x="0" y="0" width="22" height="236"/></g><g class="boxes"><rect x="4" y="20" width="14" height="38"/><rect x="4" y="88" width="14" height="50"/><rect x="4" y="176" width="14" height="48"/></g>
-            </g>
-            <g class="forklift"><rect x="360" y="300" width="30" height="48" rx="6"/><path d="M368 300v-48M384 300v-48"/></g>
-            <g id="mapPin" class="map-pin" transform="translate(0 0)"><circle r="12"/><circle r="4"/><text id="mapPinText" x="0" y="-20">—</text></g>
-          </svg>
-          <p id="mapHint" class="map-hint">Search a product to highlight the warehouse aisle.</p>
+        <div id="resultsList" class="results-list"></div>
+      </section>
+
+      <div class="stats">• <span id="loadedCount">0</span> products loaded</div>
+      <p class="footer-note">If you find any error, please let <strong>Thiago</strong> know.</p>
+    </section>
+
+    <section id="details" class="screen">
+      <nav class="nav-row"><button class="back-btn" data-back-home>← <span>BACK</span></button><span class="cube">▱</span></nav>
+      <article class="detail-card">
+        <div class="eyebrow">PRODUCT INFORMATION</div>
+        <div class="title-row"><h1 id="detailCode">—</h1><span id="detailStatus" class="status-pill">—</span></div>
+        <div class="info-table">
+          <div><span>DESCRIPTION</span><strong id="detailDescription">—</strong></div>
+          <div><span>CODE</span><strong id="detailCode2">—</strong></div>
+          <div><span>QUANTITY</span><strong id="detailQuantity">—</strong></div>
+          <div><span>LOCATION</span><strong id="detailLocation" class="highlight">—</strong></div>
+          <div><span>SHELF</span><strong id="detailShelf" class="highlight">—</strong></div>
+          <div><span>LAST UPDATED</span><strong id="detailUpdated">—</strong></div>
         </div>
-        <div class="product-table">
-          <div><span>Description</span><strong id="resultDescription">—</strong></div>
-          <div><span>Code</span><strong id="resultCodeTable">—</strong></div>
-          <div><span>Quantity</span><strong id="availableStock">—</strong></div>
-          <div><span>Location</span><strong class="gold-text" id="resultLocation">—</strong></div>
-          <div><span>Shelf</span><strong class="gold-text" id="resultShelf">—</strong></div>
-        </div>
-        <button id="addCurrentToStock" class="gold-button compact" type="button">Add this item to Back to Stock</button>
-        <p class="updated-line"><span>i</span> Last updated: <b id="updatedDate">—</b></p>
       </article>
-
-      <form id="resultSearchForm" class="mini-search" autocomplete="off">
-        <input id="resultSearchInput" placeholder="Search another product code" />
-        <button type="submit">Search</button>
-      </form>
-      <p class="subtle-note">If you find any errors, please let <strong>Thiago</strong> know.</p>
+      <button id="addCurrentToStock" class="wide-outline" type="button">ADD THIS ITEM TO BACK TO STOCK</button>
+      <p class="footer-note">If you find any error, please let <strong>Thiago</strong> know.</p>
     </section>
 
-    <section id="backStock" class="screen stock-screen" aria-label="Back to Stock list">
-      <header class="stock-header">
-        <button id="closeBackToStock" class="ghost-button" type="button" aria-label="Back"><svg viewBox="0 0 24 24" fill="none"><path d="M15 18 9 12l6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Back</button>
-        <h2>Back to Stock</h2>
-      </header>
-
-      <p class="stock-copy">Add the items you want to send back to stock. This list highlights only the item code and location.</p>
-
-      <form id="stockAddForm" class="stock-add-form" autocomplete="off">
-        <div class="stock-input-wrap">
-          <svg viewBox="0 0 24 24" fill="none"><path d="m21 21-4.35-4.35M11 19a8 8 0 1 1 0-16 8 8 0 0 1 0 16Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-          <input id="stockCodeInput" placeholder="Search by product code" />
+    <section id="stock" class="screen">
+      <nav class="nav-row"><button class="back-btn" data-back-home>← <span>BACK</span></button></nav>
+      <header class="stock-head"><h2>BACK TO STOCK</h2><p>Add the items you want to send back to stock.<br>This list highlights only the item code and location.</p></header>
+      <div class="stock-search-row">
+        <div class="stock-search">
+          <span>⌕</span>
+          <input id="stockInput" type="search" placeholder="SEARCH BY PRODUCT CODE..." autocomplete="off" spellcheck="false" />
         </div>
-        <button type="submit">Add</button>
-      </form>
-      <div id="stockSuggestions" class="suggestions stock-suggestions" hidden></div>
-      <p id="stockMessage" class="stock-message"></p>
-
-      <div class="stock-table-wrap">
-        <table class="stock-table">
-          <thead><tr><th>Item Code</th><th>Location</th><th></th></tr></thead>
-          <tbody id="stockTableBody"></tbody>
-        </table>
-        <button id="addAnotherItem" class="add-row-button" type="button">+ Add item</button>
+        <button id="stockAddBtn" class="outline-btn" type="button">ADD ITEM</button>
       </div>
-
-      <button id="copyStockList" class="gold-button" type="button">Send to Stock (0)</button>
-      <p class="subtle-note">If you find any errors, please let <strong>Thiago</strong> know.</p>
+      <div id="stockSuggestions" class="suggestion-panel hidden"></div>
+      <section class="stock-table">
+        <div class="stock-table-head"><span>ITEM CODE</span><span>LOCATION</span><span></span></div>
+        <div id="stockList"></div>
+        <button id="manualAddBtn" class="add-line" type="button">+ ADD ITEM</button>
+      </section>
+      <button id="sendStockBtn" class="gold-cta" type="button">SEND TO STOCK (0) <span>▱</span></button>
+      <p class="footer-note">If you find any error, please let <strong>Thiago</strong> know.</p>
     </section>
   </main>
   <script src="script.js"></script>
-
-  <script>
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./service-worker.js').catch(() => {});
-      });
-    }
-  </script>
 </body>
 </html>

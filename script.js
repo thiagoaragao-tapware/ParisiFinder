@@ -91,7 +91,51 @@ function showProduct(query){
   $('resultLocation').textContent = text(product.location);
   $('resultShelf').textContent = inferShelf(product.location);
   $('updatedDate').textContent = nowText();
+  renderWarehouseMap(product.location);
   $('resultSearchInput').value = '';
+}
+
+function parseLocation(location){
+  const raw = text(location);
+  if(raw === '—') return null;
+  const clean = raw.replace(/\s+/g,'').toUpperCase();
+  const match = clean.match(/^([A-Z])([0-9]+)(?:[.\-]?([0-9]+))?/);
+  if(!match) return { raw, aisle:null, bay:null, level:null };
+  return { raw, aisle:match[1], bay:match[2] || null, level:match[3] || null };
+}
+
+function renderWarehouseMap(location){
+  const info = parseLocation(location);
+  const label = $('mapLocationLabel');
+  const hint = $('mapHint');
+  const pin = $('mapPin');
+  const pinText = $('mapPinText');
+  document.querySelectorAll('.aisle-group').forEach(group => group.classList.remove('active'));
+
+  if(!info || !info.aisle){
+    label.textContent = 'No location';
+    hint.textContent = 'No warehouse location available for this item yet.';
+    pin.classList.remove('visible');
+    return;
+  }
+
+  label.textContent = info.raw;
+  hint.textContent = `Aisle ${info.aisle}${info.bay ? ` • Bay ${info.bay}` : ''}${info.level ? ` • Level ${info.level}` : ''}`;
+  const active = document.querySelector(`.aisle-group[data-aisle="${info.aisle}"]`);
+  if(active) active.classList.add('active');
+
+  const pinPositions = {
+    B:[118,206], C:[210,206], D:[334,206], E:[426,206], F:[550,206], G:[642,206], H:[706,206],
+    A:[62,206], I:[724,206], J:[724,206]
+  };
+  const pos = pinPositions[info.aisle];
+  if(pos){
+    pin.setAttribute('transform', `translate(${pos[0]} ${pos[1]})`);
+    pinText.textContent = info.raw;
+    pin.classList.add('visible');
+  }else{
+    pin.classList.remove('visible');
+  }
 }
 
 function inferShelf(location){

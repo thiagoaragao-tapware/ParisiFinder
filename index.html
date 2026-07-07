@@ -50,7 +50,52 @@
           <h2 id="resultCode">—</h2>
           <span id="stockBadge" class="badge">In stock</span>
         </div>
-        <img class="product-image" src="assets/warehouse-map.jpeg" alt="Warehouse location map" />
+        <div class="warehouse-map" aria-label="Interactive warehouse location map">
+          <div class="map-topline">
+            <span>Warehouse Map</span>
+            <strong id="mapLocationLabel">—</strong>
+          </div>
+          <svg viewBox="0 0 760 500" role="img" aria-labelledby="warehouseMapTitle">
+            <title id="warehouseMapTitle">Warehouse aisle map</title>
+            <defs>
+              <filter id="goldGlow" x="-40%" y="-40%" width="180%" height="180%">
+                <feGaussianBlur stdDeviation="5" result="blur"/>
+                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+            <rect class="map-floor" x="28" y="58" width="704" height="360" rx="16" />
+            <g class="dock-row">
+              <rect x="70" y="430" width="70" height="42" rx="4"/><rect x="190" y="430" width="70" height="42" rx="4"/><rect x="310" y="430" width="70" height="42" rx="4"/><rect x="430" y="430" width="70" height="42" rx="4"/><rect x="550" y="430" width="70" height="42" rx="4"/>
+            </g>
+            <g class="aisle-group" data-aisle="B" transform="translate(92 92)">
+              <rect class="aisle-zone" x="-16" y="-24" width="82" height="292" rx="8"/>
+              <text class="aisle-label" x="25" y="-38">B</text>
+              <g class="rack-lines"><rect x="0" y="0" width="22" height="236"/><rect x="34" y="0" width="22" height="236"/></g>
+              <g class="boxes"><rect x="4" y="10" width="14" height="28"/><rect x="38" y="42" width="14" height="34"/><rect x="4" y="98" width="14" height="32"/><rect x="38" y="154" width="14" height="42"/></g>
+            </g>
+            <g class="aisle-group" data-aisle="C" transform="translate(184 92)">
+              <rect class="aisle-zone" x="-16" y="-24" width="82" height="292" rx="8"/><text class="aisle-label" x="25" y="-38">C</text><g class="rack-lines"><rect x="0" y="0" width="22" height="236"/><rect x="34" y="0" width="22" height="236"/></g><g class="boxes"><rect x="4" y="18" width="14" height="42"/><rect x="38" y="78" width="14" height="30"/><rect x="4" y="142" width="14" height="50"/><rect x="38" y="202" width="14" height="26"/></g>
+            </g>
+            <g class="aisle-group" data-aisle="D" transform="translate(308 92)">
+              <rect class="aisle-zone" x="-16" y="-24" width="82" height="292" rx="8"/><text class="aisle-label" x="25" y="-38">D</text><g class="rack-lines"><rect x="0" y="0" width="22" height="236"/><rect x="34" y="0" width="22" height="236"/></g><g class="boxes"><rect x="4" y="8" width="14" height="48"/><rect x="38" y="70" width="14" height="38"/><rect x="4" y="136" width="14" height="46"/><rect x="38" y="194" width="14" height="32"/></g>
+            </g>
+            <g class="aisle-group" data-aisle="E" transform="translate(400 92)">
+              <rect class="aisle-zone" x="-16" y="-24" width="82" height="292" rx="8"/><text class="aisle-label" x="25" y="-38">E</text><g class="rack-lines"><rect x="0" y="0" width="22" height="236"/><rect x="34" y="0" width="22" height="236"/></g><g class="boxes"><rect x="4" y="28" width="14" height="44"/><rect x="38" y="90" width="14" height="48"/><rect x="4" y="160" width="14" height="34"/><rect x="38" y="206" width="14" height="22"/></g>
+            </g>
+            <g class="aisle-group" data-aisle="F" transform="translate(524 92)">
+              <rect class="aisle-zone" x="-16" y="-24" width="82" height="292" rx="8"/><text class="aisle-label" x="25" y="-38">F</text><g class="rack-lines"><rect x="0" y="0" width="22" height="236"/><rect x="34" y="0" width="22" height="236"/></g><g class="boxes"><rect x="4" y="14" width="14" height="38"/><rect x="38" y="58" width="14" height="50"/><rect x="4" y="128" width="14" height="42"/><rect x="38" y="186" width="14" height="42"/></g>
+            </g>
+            <g class="aisle-group" data-aisle="G" transform="translate(616 92)">
+              <rect class="aisle-zone" x="-16" y="-24" width="82" height="292" rx="8"/><text class="aisle-label" x="25" y="-38">G</text><g class="rack-lines"><rect x="0" y="0" width="22" height="236"/><rect x="34" y="0" width="22" height="236"/></g><g class="boxes"><rect x="4" y="24" width="14" height="32"/><rect x="38" y="76" width="14" height="40"/><rect x="4" y="148" width="14" height="46"/><rect x="38" y="204" width="14" height="24"/></g>
+            </g>
+            <g class="aisle-group" data-aisle="H" transform="translate(690 92)">
+              <rect class="aisle-zone" x="-16" y="-24" width="58" height="292" rx="8"/><text class="aisle-label" x="13" y="-38">H</text><g class="rack-lines"><rect x="0" y="0" width="22" height="236"/></g><g class="boxes"><rect x="4" y="20" width="14" height="38"/><rect x="4" y="88" width="14" height="50"/><rect x="4" y="176" width="14" height="48"/></g>
+            </g>
+            <g class="forklift"><rect x="360" y="300" width="30" height="48" rx="6"/><path d="M368 300v-48M384 300v-48"/></g>
+            <g id="mapPin" class="map-pin" transform="translate(0 0)"><circle r="12"/><circle r="4"/><text id="mapPinText" x="0" y="-20">—</text></g>
+          </svg>
+          <p id="mapHint" class="map-hint">Search a product to highlight the warehouse aisle.</p>
+        </div>
         <div class="product-table">
           <div><span>Description</span><strong id="resultDescription">—</strong></div>
           <div><span>Code</span><strong id="resultCodeTable">—</strong></div>

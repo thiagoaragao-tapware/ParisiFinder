@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#070604" />
+  <title>PARISI | Product Search</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section id="home" class="screen home-screen active" aria-label="Product search">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="home-content">
+        <div class="brand-block">
+          <h1>PARISI</h1>
+          <p>BATHWARE</p>
+          <span></span>
+        </div>
+
+        <form id="searchForm" class="search-card" autocomplete="off">
+          <label class="sr-only" for="searchInput">Enter product code</label>
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none"><path d="m21 21-4.35-4.35M11 19a8 8 0 1 1 0-16 8 8 0 0 1 0 16Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <input id="searchInput" inputmode="search" placeholder="Enter product code" />
+          <button aria-label="Search" type="submit"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </form>
+
+        <div id="suggestions" class="suggestions home-suggestions" hidden></div>
+
+        <button id="openBackToStock" class="secondary-action" type="button">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 3 3.8 7.2 12 11.4l8.2-4.2L12 3Z" stroke="currentColor" stroke-width="1.5"/><path d="M3.8 7.2v9.2L12 21l8.2-4.6V7.2M12 11.4V21" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          Back to Stock
+        </button>
+      </div>
+      <p id="loadStatus" class="load-status">Loading spreadsheet...</p>
+      <p class="subtle-note">If you find any errors, please let <strong>Thiago</strong> know.</p>
+    </section>
+
+    <section id="result" class="screen result-screen" aria-label="Product details">
+      <header class="top-bar">
+        <button id="backButton" class="ghost-button" type="button" aria-label="Back"><svg viewBox="0 0 24 24" fill="none"><path d="M15 18 9 12l6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Back</button>
+      </header>
+
+      <article class="product-panel">
+        <h3>Product Information</h3>
+        <div class="title-row">
+          <h2 id="resultCode">—</h2>
+          <span id="stockBadge" class="badge">In stock</span>
+        </div>
+        <img class="product-image" src="assets/warehouse-map.jpeg" alt="Warehouse location map" />
+        <div class="product-table">
+          <div><span>Description</span><strong id="resultDescription">—</strong></div>
+          <div><span>Code</span><strong id="resultCodeTable">—</strong></div>
+          <div><span>Quantity</span><strong id="availableStock">—</strong></div>
+          <div><span>Location</span><strong class="gold-text" id="resultLocation">—</strong></div>
+          <div><span>Shelf</span><strong class="gold-text" id="resultShelf">—</strong></div>
+        </div>
+        <button id="addCurrentToStock" class="gold-button compact" type="button">Add this item to Back to Stock</button>
+        <p class="updated-line"><span>i</span> Last updated: <b id="updatedDate">—</b></p>
+      </article>
+
+      <form id="resultSearchForm" class="mini-search" autocomplete="off">
+        <input id="resultSearchInput" placeholder="Search another product code" />
+        <button type="submit">Search</button>
+      </form>
+      <p class="subtle-note">If you find any errors, please let <strong>Thiago</strong> know.</p>
+    </section>
+
+    <section id="backStock" class="screen stock-screen" aria-label="Back to Stock list">
+      <header class="stock-header">
+        <button id="closeBackToStock" class="ghost-button" type="button" aria-label="Back"><svg viewBox="0 0 24 24" fill="none"><path d="M15 18 9 12l6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Back</button>
+        <h2>Back to Stock</h2>
+      </header>
+
+      <p class="stock-copy">Add the items you want to send back to stock. This list highlights only the item code and location.</p>
+
+      <form id="stockAddForm" class="stock-add-form" autocomplete="off">
+        <div class="stock-input-wrap">
+          <svg viewBox="0 0 24 24" fill="none"><path d="m21 21-4.35-4.35M11 19a8 8 0 1 1 0-16 8 8 0 0 1 0 16Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <input id="stockCodeInput" placeholder="Search by product code" />
+        </div>
+        <button type="submit">Add</button>
+      </form>
+      <div id="stockSuggestions" class="suggestions stock-suggestions" hidden></div>
+      <p id="stockMessage" class="stock-message"></p>
+
+      <div class="stock-table-wrap">
+        <table class="stock-table">
+          <thead><tr><th>Item Code</th><th>Location</th><th></th></tr></thead>
+          <tbody id="stockTableBody"></tbody>
+        </table>
+        <button id="addAnotherItem" class="add-row-button" type="button">+ Add item</button>
+      </div>
+
+      <button id="copyStockList" class="gold-button" type="button">Send to Stock (0)</button>
+      <p class="subtle-note">If you find any errors, please let <strong>Thiago</strong> know.</p>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
